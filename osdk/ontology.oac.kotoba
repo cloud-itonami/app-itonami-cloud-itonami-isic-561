@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-561
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.restaurantoperationscoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-561")
+  (:iri-base "https://itonami.cloud/ns/restaurant-operations-coordination#")
+
+  (class :restaurant-operations-coordination/Reservation
+    (:extends [:kotoba/Resource])
+    (:implements [:restaurant-operations-coordination/DomainGovernedArtifact])
+    (:primary-key :restaurant-operations-coordination/reservationId)
+    (:required [:restaurant-operations-coordination/reservationId :restaurant-operations-coordination/guestName :restaurant-operations-coordination/partySize :restaurant-operations-coordination/reservedAt :restaurant-operations-coordination/status :restaurant-operations-coordination/tableNumber :restaurant-operations-coordination/ledgerEntryId])
+    (:invariant "No governor decision may override a HARD check; food-safety and health-inspection topics are permanently excluded from this ontology's scope")
+    (:meaning "Enforces three HARD, permanent, un-overridable checks: unverified-record rejection, non-propose effect blocking, and scope exclusion of food"))
+
+  (class :restaurant-operations-coordination/SupplyItem
+    (:extends [:kotoba/Resource])
+    (:implements [:restaurant-operations-coordination/DomainGovernedArtifact])
+    (:primary-key :restaurant-operations-coordination/supplyItemId)
+    (:required [:restaurant-operations-coordination/supplyItemId :restaurant-operations-coordination/itemName :restaurant-operations-coordination/category :restaurant-operations-coordination/quantityOnHand :restaurant-operations-coordination/reorderThreshold :restaurant-operations-coordination/lastRestockedAt])
+    (:invariant "Confidence score must be in range [0.0, 1.0] and is computed before governor review.")
+    (:meaning "Deterministic confidence scoring for staff shift proposals via the advisor module; production uses LLM-backed scoring."))
+
+  (class :restaurant-operations-coordination/StaffShiftProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:restaurant-operations-coordination/DomainGovernedArtifact])
+    (:primary-key :restaurant-operations-coordination/proposalId)
+    (:required [:restaurant-operations-coordination/proposalId :restaurant-operations-coordination/staffMemberName :restaurant-operations-coordination/shiftStart :restaurant-operations-coordination/shiftEnd :restaurant-operations-coordination/confidenceScore :restaurant-operations-coordination/governorDecision :restaurant-operations-coordination/reservationId :restaurant-operations-coordination/concernId :restaurant-operations-coordination/queueEntryId])
+    (:invariant "Every audit ledger entry has immutable=true; no update or delete operation is permitted on existing entries.")
+    (:meaning "Single source of truth for audit trail; entries are append-only and cannot be modified or deleted."))
+
+  (class :restaurant-operations-coordination/SafetyConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:restaurant-operations-coordination/DomainGovernedArtifact])
+    (:primary-key :restaurant-operations-coordination/concernId)
+    (:required [:restaurant-operations-coordination/concernId :restaurant-operations-coordination/description :restaurant-operations-coordination/severity :restaurant-operations-coordination/reportedAt :restaurant-operations-coordination/resolved :restaurant-operations-coordination/reportedBy])
+    (:invariant "quantityOnHand must never be negative; reorder is triggered when quantityOnHand <= reorderThreshold.")
+    (:meaning "Tracks non-food supply levels and triggers reorder proposals when quantity falls below threshold."))
+
+  (class :restaurant-operations-coordination/OrderQueueEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:restaurant-operations-coordination/DomainGovernedArtifact])
+    (:primary-key :restaurant-operations-coordination/queueEntryId)
+    (:required [:restaurant-operations-coordination/queueEntryId :restaurant-operations-coordination/taskDescription :restaurant-operations-coordination/priority :restaurant-operations-coordination/status :restaurant-operations-coordination/assignedTo :restaurant-operations-coordination/supplyItemId])
+    (:invariant "A reservation may transition from pending to confirmed or cancelled, but confirmed reservations cannot revert to pending.")
+    (:meaning "Manages the lifecycle of table reservations from pending through confirmed to cancelled or no-show."))
+
+  (class :restaurant-operations-coordination/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:restaurant-operations-coordination/DomainGovernedArtifact])
+    (:primary-key :restaurant-operations-coordination/ledgerEntryId)
+    (:required [:restaurant-operations-coordination/ledgerEntryId :restaurant-operations-coordination/actionType :restaurant-operations-coordination/actorId :restaurant-operations-coordination/timestamp :restaurant-operations-coordination/details :restaurant-operations-coordination/immutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit record capturing a governance decision or operational action for transparency."))
+
+  (relation :restaurant-operations-coordination/reservationAssignedToShift
+    (:from :restaurant-operations-coordination/Reservation)
+    (:to :restaurant-operations-coordination/StaffShiftProposal)
+    (:foreign-key :restaurant-operations-coordination/reservationId))
+
+  (relation :restaurant-operations-coordination/supplyItemTrackedInOrder
+    (:from :restaurant-operations-coordination/SupplyItem)
+    (:to :restaurant-operations-coordination/OrderQueueEntry)
+    (:foreign-key :restaurant-operations-coordination/supplyItemId))
+
+  (relation :restaurant-operations-coordination/safetyConcernEscalatedToShift
+    (:from :restaurant-operations-coordination/SafetyConcern)
+    (:to :restaurant-operations-coordination/StaffShiftProposal)
+    (:foreign-key :restaurant-operations-coordination/concernId))
+
+  (relation :restaurant-operations-coordination/auditLedgerRecordsAction
+    (:from :restaurant-operations-coordination/AuditLedgerEntry)
+    (:to :restaurant-operations-coordination/Reservation)
+    (:foreign-key :restaurant-operations-coordination/ledgerEntryId))
+
+  (relation :restaurant-operations-coordination/orderQueueEntryAssignedToShift
+    (:from :restaurant-operations-coordination/OrderQueueEntry)
+    (:to :restaurant-operations-coordination/StaffShiftProposal)
+    (:foreign-key :restaurant-operations-coordination/queueEntryId))
+
+  (action :restaurant-operations-coordination/confirm-reservation
+    (:target :restaurant-operations-coordination/Reservation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Confirms a pending table reservation and assigns a table number."))
+
+  (action :restaurant-operations-coordination/restock-supply-item
+    (:target :restaurant-operations-coordination/SupplyItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the quantity on hand for a non-food supply item after restocking."))
+
+  (action :restaurant-operations-coordination/submit-shift-proposal
+    (:target :restaurant-operations-coordination/StaffShiftProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a new staff shift proposal for governor review and confidence scoring."))
+
+  (action :restaurant-operations-coordination/escalate-safety-concern
+    (:target :restaurant-operations-coordination/SafetyConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Escalates a facility safety concern to high severity and triggers a shift proposal."))
+
+  (action :restaurant-operations-coordination/complete-order-queue-entry
+    (:target :restaurant-operations-coordination/OrderQueueEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an order queue entry as completed and records the audit ledger."))
+
+  (action :restaurant-operations-coordination/record-audit-entry
+    (:target :restaurant-operations-coordination/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit ledger entry for a governance decision or operational action."))
+
+)
