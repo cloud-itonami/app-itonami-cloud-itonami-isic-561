@@ -8,20 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace submitShiftProposal {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    concernId: {
-      displayName: 'ConcernId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    confidenceScore: {
-      displayName: 'ConfidenceScore';
+    classificationCode: {
+      displayName: 'ClassificationCode';
       multiplicity: false;
-      nullable: true;
-      type: 'double';
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,46 +59,34 @@ export namespace submitShiftProposal {
       nullable: false;
       type: 'string';
     };
-    governorDecision: {
-      displayName: 'GovernorDecision';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    proposalId: {
-      displayName: 'ProposalId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    queueEntryId: {
-      displayName: 'QueueEntryId';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    reservationId: {
-      displayName: 'ReservationId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    shiftEnd: {
-      displayName: 'ShiftEnd';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    shiftStart: {
-      displayName: 'ShiftStart';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    staffMemberName: {
-      displayName: 'StaffMemberName';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -104,12 +104,16 @@ export namespace submitShiftProposal {
   };
 
   /**
-   * Submits a new staff shift proposal for governor review and confidence scoring.
+   * Deterministically register a ISIC-561 concept node from the official codebook.
    */
   export interface Params {
-    readonly concernId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly confidenceScore?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -119,19 +123,15 @@ export namespace submitShiftProposal {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorDecision?: ActionParam.PrimitiveType<'string'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly proposalId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly queueEntryId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reservationId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly shiftEnd: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly shiftStart: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly staffMemberName: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -141,71 +141,71 @@ export namespace submitShiftProposal {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Submits a new staff shift proposal for governor review and confidence scoring.
+     * Deterministically register a ISIC-561 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: submitShiftProposal.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<submitShiftProposal.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Submits a new staff shift proposal for governor review and confidence scoring.
+ * Deterministically register a ISIC-561 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [concernId]
- * @param {ActionParam.PrimitiveType<"double">} [confidenceScore]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [governorDecision]
- * @param {ActionParam.PrimitiveType<"string">} proposalId
- * @param {ActionParam.PrimitiveType<"string">} [queueEntryId]
- * @param {ActionParam.PrimitiveType<"string">} [reservationId]
- * @param {ActionParam.PrimitiveType<"timestamp">} shiftEnd
- * @param {ActionParam.PrimitiveType<"timestamp">} shiftStart
- * @param {ActionParam.PrimitiveType<"string">} staffMemberName
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface submitShiftProposal extends ActionDefinition<submitShiftProposal.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'submitShiftProposal';
-    description: 'Submits a new staff shift proposal for governor review and confidence scoring.';
-    displayName: 'Submit Shift Proposal';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-561 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      StaffShiftProposal: {
+      Isic561ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: submitShiftProposal.ParamsDefinition;
-    rid: 'ri.action.submit-shift-proposal';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'submit-shift-proposal';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: submitShiftProposal.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'submitShiftProposal';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'submit-shift-proposal';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const submitShiftProposal: submitShiftProposal = {
-  apiName: 'submitShiftProposal',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'submit-shift-proposal',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

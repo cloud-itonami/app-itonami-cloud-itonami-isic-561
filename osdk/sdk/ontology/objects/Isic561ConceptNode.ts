@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SupplyItem } from './SupplyItem.js';
-import type { StaffShiftProposal } from './StaffShiftProposal.js';
+import type { Isic561SchemeEntry } from './Isic561SchemeEntry.js';
+import type { Isic561CrosswalkEdge } from './Isic561CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace OrderQueueEntry {
+export namespace Isic561ConceptNode {
   export type PropertyKeys =
-    | 'assignedTo'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'priority'
-    | 'queueEntryId'
-    | 'status'
-    | 'supplyItemId'
-    | 'taskDescription'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly shiftProposals: StaffShiftProposal.ObjectSet;
-    readonly supplyItems: $SingleLinkAccessor<SupplyItem>;
+    readonly crosswalkEdges: Isic561CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic561SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedTo'
+     *   display name: 'CanonicalLabel'
      */
-    readonly assignedTo: $PropType['string'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -70,33 +91,33 @@ export namespace OrderQueueEntry {
     /**
      *   property status: active
      *
-     *   display name: 'Priority'
+     *   display name: 'HierarchyDepth'
      */
-    readonly priority: $PropType['integer'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QueueEntryId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly queueEntryId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'ParentConceptCode'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupplyItemId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly supplyItemId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TaskDescription'
+     *   display name: 'SchemeEntryId'
      */
-    readonly taskDescription: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +133,35 @@ export namespace OrderQueueEntry {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<OrderQueueEntry, OrderQueueEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic561ConceptNode, Isic561ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OrderQueueEntry.Props = keyof OrderQueueEntry.Props,
-  > = $Osdk.Instance<OrderQueueEntry, OPTIONS, K>;
+    K extends keyof Isic561ConceptNode.Props = keyof Isic561ConceptNode.Props,
+  > = $Osdk.Instance<Isic561ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OrderQueueEntry.Props = keyof OrderQueueEntry.Props,
+    K extends keyof Isic561ConceptNode.Props = keyof Isic561ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface OrderQueueEntry extends $ObjectTypeDefinition {
+export interface Isic561ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'OrderQueueEntry';
-  primaryKeyApiName: 'queueEntryId';
+  apiName: 'Isic561ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: OrderQueueEntry.ObjectSet;
-    props: OrderQueueEntry.Props;
-    linksType: OrderQueueEntry.Links;
-    strictProps: OrderQueueEntry.StrictProps;
-    requiredProps: 'queueEntryId';
-    apiName: 'OrderQueueEntry';
-    description: 'A tracked entry in the non-food order queue representing pending or in-progress operational tasks.';
-    displayName: 'Order Queue Entry';
+    objectSet: Isic561ConceptNode.ObjectSet;
+    props: Isic561ConceptNode.Props;
+    linksType: Isic561ConceptNode.Links;
+    strictProps: Isic561ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic561ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-561 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +169,43 @@ export interface OrderQueueEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      shiftProposals: $ObjectMetadata.Link<StaffShiftProposal, true>;
-      supplyItems: $ObjectMetadata.Link<SupplyItem, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic561CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic561SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'queueEntryId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedTo'
+       *   display name: 'CanonicalLabel'
        */
-      assignedTo: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +233,33 @@ export interface OrderQueueEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Priority'
+       *   display name: 'HierarchyDepth'
        */
-      priority: $PropertyDef<'integer', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QueueEntryId'
+       *   display name: 'OntologyVerificationState'
        */
-      queueEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'ParentConceptCode'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupplyItemId'
+       *   display name: 'RepositoryAnchorId'
        */
-      supplyItemId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaskDescription'
+       *   display name: 'SchemeEntryId'
        */
-      taskDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +273,21 @@ export interface OrderQueueEntry extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.OrderQueueEntry';
+    rid: 'ri.Isic561ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'queueEntryId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const OrderQueueEntry = {
+export const Isic561ConceptNode = {
   type: 'object',
-  apiName: 'OrderQueueEntry',
+  apiName: 'Isic561ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'queueEntryId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.OrderQueueEntry',
+    rid: 'ri.Isic561ConceptNode',
   },
-} satisfies OrderQueueEntry & { internalDoNotUseMetadata: { rid: string } } as OrderQueueEntry;
+} satisfies Isic561ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic561ConceptNode;
