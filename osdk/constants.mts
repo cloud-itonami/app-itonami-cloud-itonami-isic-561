@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-561" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-561-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.restaurantoperationscoordination" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic561" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic561" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Restaurant & Mobile Food Service Operations Coordination" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for back-office, non-food-preparation logistics coordination in restaurants and mobile food service activities (ISIC 561), covering reservations, supply inventory, staff shifts, and facility" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/restaurant-operations-coordination-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-561 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-561: cloud-itonami-isic-561 — Restaurant & Mobile Food Service Operations Coordination" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic561ToRepositoryAnchor",
+    "fromObject": "Isic561SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic561ToCanonicalParent",
+    "fromObject": "Isic561SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-561-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "Reservation": "reservationId",
-  "SupplyItem": "supplyItemId",
-  "StaffShiftProposal": "proposalId",
-  "SafetyConcern": "concernId",
-  "OrderQueueEntry": "queueEntryId",
-  "AuditLedgerEntry": "ledgerEntryId"
+  "Isic561SchemeEntry": "schemeEntryId",
+  "Isic561ConceptNode": "conceptNodeId",
+  "Isic561CrosswalkEdge": "crosswalkEdgeId",
+  "Isic561Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "confirm-reservation": {
-    "objectType": "Reservation",
-    "primaryKey": "reservationId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic561SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "restock-supply-item": {
-    "objectType": "SupplyItem",
-    "primaryKey": "supplyItemId"
+  "register-concept-node": {
+    "objectType": "Isic561ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "submit-shift-proposal": {
-    "objectType": "StaffShiftProposal",
-    "primaryKey": "proposalId"
-  },
-  "escalate-safety-concern": {
-    "objectType": "SafetyConcern",
-    "primaryKey": "concernId"
-  },
-  "complete-order-queue-entry": {
-    "objectType": "OrderQueueEntry",
-    "primaryKey": "queueEntryId"
-  },
-  "record-audit-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "ledgerEntryId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic561CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

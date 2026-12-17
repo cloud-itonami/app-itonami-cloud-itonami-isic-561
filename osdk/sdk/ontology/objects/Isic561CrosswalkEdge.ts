@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Reservation } from './Reservation.js';
-import type { SafetyConcern } from './SafetyConcern.js';
-import type { OrderQueueEntry } from './OrderQueueEntry.js';
+import type { Isic561ConceptNode } from './Isic561ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,49 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace StaffShiftProposal {
+export namespace Isic561CrosswalkEdge {
   export type PropertyKeys =
-    | 'concernId'
-    | 'confidenceScore'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorDecision'
-    | 'proposalId'
-    | 'queueEntryId'
-    | 'reservationId'
-    | 'shiftEnd'
-    | 'shiftStart'
-    | 'staffMemberName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly orderQueueEntries: $SingleLinkAccessor<OrderQueueEntry>;
-    readonly reservations: $SingleLinkAccessor<Reservation>;
-    readonly safetyConcerns: $SingleLinkAccessor<SafetyConcern>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic561ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConcernId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly concernId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'ConceptNodeId'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -81,45 +82,33 @@ export namespace StaffShiftProposal {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorDecision'
+     *   display name: 'MappingRelation'
      */
-    readonly governorDecision: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly proposalId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QueueEntryId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly queueEntryId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReservationId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly reservationId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftEnd'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly shiftEnd: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ShiftStart'
-     */
-    readonly shiftStart: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'StaffMemberName'
-     */
-    readonly staffMemberName: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,35 +124,35 @@ export namespace StaffShiftProposal {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<StaffShiftProposal, StaffShiftProposal.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic561CrosswalkEdge, Isic561CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StaffShiftProposal.Props = keyof StaffShiftProposal.Props,
-  > = $Osdk.Instance<StaffShiftProposal, OPTIONS, K>;
+    K extends keyof Isic561CrosswalkEdge.Props = keyof Isic561CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic561CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StaffShiftProposal.Props = keyof StaffShiftProposal.Props,
+    K extends keyof Isic561CrosswalkEdge.Props = keyof Isic561CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface StaffShiftProposal extends $ObjectTypeDefinition {
+export interface Isic561CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'StaffShiftProposal';
-  primaryKeyApiName: 'proposalId';
+  apiName: 'Isic561CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: StaffShiftProposal.ObjectSet;
-    props: StaffShiftProposal.Props;
-    linksType: StaffShiftProposal.Links;
-    strictProps: StaffShiftProposal.StrictProps;
-    requiredProps: 'proposalId';
-    apiName: 'StaffShiftProposal';
-    description: 'A proposed staff shift assignment for back-office or service personnel, subject to governor approval.';
-    displayName: 'Staff Shift Proposal';
+    objectSet: Isic561CrosswalkEdge.ObjectSet;
+    props: Isic561CrosswalkEdge.Props;
+    linksType: Isic561CrosswalkEdge.Links;
+    strictProps: Isic561CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic561CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-561 concepts to external registries.';
+    displayName: 'ISIC-561 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -171,38 +160,42 @@ export interface StaffShiftProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      orderQueueEntries: $ObjectMetadata.Link<OrderQueueEntry, false>;
-      reservations: $ObjectMetadata.Link<Reservation, false>;
-      safetyConcerns: $ObjectMetadata.Link<SafetyConcern, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic561ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'proposalId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConcernId'
+       *   display name: 'CanonicalTargetId'
        */
-      concernId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'ConceptNodeId'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,45 +217,33 @@ export interface StaffShiftProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorDecision'
+       *   display name: 'MappingRelation'
        */
-      governorDecision: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'OntologyVerificationState'
        */
-      proposalId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QueueEntryId'
+       *   display name: 'RepositoryAnchorId'
        */
-      queueEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReservationId'
+       *   display name: 'TargetConceptCode'
        */
-      reservationId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftEnd'
+       *   display name: 'TargetSchemeCode'
        */
-      shiftEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ShiftStart'
-       */
-      shiftStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'StaffMemberName'
-       */
-      staffMemberName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -276,21 +257,21 @@ export interface StaffShiftProposal extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.StaffShiftProposal';
+    rid: 'ri.Isic561CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'proposalId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const StaffShiftProposal = {
+export const Isic561CrosswalkEdge = {
   type: 'object',
-  apiName: 'StaffShiftProposal',
+  apiName: 'Isic561CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'proposalId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.StaffShiftProposal',
+    rid: 'ri.Isic561CrosswalkEdge',
   },
-} satisfies StaffShiftProposal & { internalDoNotUseMetadata: { rid: string } } as StaffShiftProposal;
+} satisfies Isic561CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic561CrosswalkEdge;
